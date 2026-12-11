@@ -1,0 +1,111 @@
+(() => {
+  'use strict';
+
+  const finePointer = window.matchMedia(
+    '(hover: hover) and (pointer: fine)'
+  );
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  const selector = [
+    '.header-inner',
+    '.button',
+    '.menu-button',
+    '.app-window',
+    '.step',
+    '.feature',
+    '.download-card',
+    '.ym-demo-shell'
+  ].join(',');
+
+  const elements = new Set(
+    document.querySelectorAll(selector)
+  );
+
+  function reset(element) {
+    element.style.setProperty('--glass-x', '50%');
+    element.style.setProperty('--glass-y', '0%');
+    element.classList.remove('lg-pressed');
+  }
+
+  function bind(element) {
+    let frame = 0;
+    let pendingEvent = null;
+
+    element.addEventListener('pointermove', (event) => {
+      if (
+        !finePointer.matches ||
+        reducedMotion.matches ||
+        event.pointerType === 'touch'
+      ) {
+        return;
+      }
+
+      pendingEvent = event;
+
+      if (frame) {
+        return;
+      }
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+
+        if (!pendingEvent) {
+          return;
+        }
+
+        const bounds = element.getBoundingClientRect();
+
+        const x = (
+          (pendingEvent.clientX - bounds.left) /
+          bounds.width
+        ) * 100;
+
+        const y = (
+          (pendingEvent.clientY - bounds.top) /
+          bounds.height
+        ) * 100;
+
+        element.style.setProperty(
+          '--glass-x',
+          `${Math.max(0, Math.min(100, x))}%`
+        );
+
+        element.style.setProperty(
+          '--glass-y',
+          `${Math.max(0, Math.min(100, y))}%`
+        );
+
+        pendingEvent = null;
+      });
+    });
+
+    element.addEventListener('pointerleave', () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+
+      pendingEvent = null;
+      reset(element);
+    });
+
+    if (element.matches('.button, .menu-button')) {
+      element.addEventListener('pointerdown', () => {
+        element.classList.add('lg-pressed');
+      });
+
+      element.addEventListener('pointerup', () => {
+        element.classList.remove('lg-pressed');
+      });
+
+      element.addEventListener('pointercancel', () => {
+        element.classList.remove('lg-pressed');
+      });
+    }
+  }
+
+  elements.forEach(bind);
+})();
