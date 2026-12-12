@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Гайд — Yunex</title>
+  <meta
+    name="description"
+    content="Простой гайд по Yunex: как установить, как пользоваться и что делать, если трек пропадёт из Яндекс Музыки."
+  >
+
+  <meta name="theme-color" content="#080808">
+
+  <link rel="icon" href="./assets/icons/icon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="./assets/icons/icon-128.png">
+
+  <meta property="og:image" content="https://yunex-app.github.io/assets/icons/icon-128.png">
+
+  <meta property="og:title" content="Гайд — Yunex">
+  <meta
+    property="og:description"
+    content="Простой гайд по Yunex: как установить, как пользоваться и что делать, если трек пропадёт из Яндекс Музыки."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="./assets/css/main.css">
+<link rel="stylesheet" href="./assets/css/demo.css?v=3">
+<link rel="stylesheet" href="./assets/css/responsive.css">
+<link rel="stylesheet" href="./assets/css/liquid-glass.css">
+
+<script src="./assets/js/boot.js"></script>
+<script src="./assets/js/main.js" defer></script>
+<script src="./assets/js/demo.js?v=3" defer></script>
+<script src="./assets/js/release.js" defer></script>
+<script src="./assets/js/liquid-glass.js" defer></script>
+
+<style>
+  .guide-section {
+    margin-bottom: 64px;
+  }
+
+  .guide-section:last-child {
+    margin-bottom: 32px;
+  }
+
+  .guide-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .guide-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #141414;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .guide-card {
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .guide-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .guide-card p {
+    margin: 0 0 16px 0;
+    color: #c9c9c9;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .guide-card ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+    color: #c9c9c9;
+    line-height: 1.6;
+  }
+
+  .guide-card li {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .guide-image {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    background: #141414;
+    border: 1px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #141414;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+
+  .btn-back:hover {
+    background: #1a1a1a;
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+  }
+
+  .step-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #c9c9c9;
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .note {
+    background: #141414;
+    border-left: 3px solid #ffd23c;
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 20px;
+    color: #c9c9c9;
+    font-size: 15px;
+  }
+
+  .note strong {
+    color: #ffd23c;
+  }
+</style>
+
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-container">
+      <div class="header-inner">
+        <a class="logo" href="index.html" aria-label="Yunex — на главную">
+          <span class="logo-mark" aria-hidden="true">
+            <img class="logo-icon" src="./assets/icons/icon-128.png" alt="" width="128" height="128">
+          </span>
+          Yunex
+        </a>
+
+        <nav class="nav" id="navigation" aria-label="Основная навигация">
+          <a href="index.html#how">Как работает</a>
+          <a href="index.html#features">Возможности</a>
+          <a href="index.html#demo">Демо</a>
+          <a href="index.html#faq">FAQ</a>
+        </nav>
+
+        <a
+          class="button button-primary button-small header-download"
+          href="index.html#download"
+        >
+          Скачать
+        </a>
+
+        <button
+          class="menu-button"
+          id="menuButton"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section">
+      <div class="container">
+        <a class="btn-back" href="index.html">← Назад на главную</a>
+
+        <h1 style="font-size: 40px; margin: 0 0 8px 0; font-weight: 700;">Гайд по Yunex</h1>
+        <p style="font-size: 17px; color: #c9c9c9; margin: 0 0 40px 0;">
+          Простыми словами: что делает программа, как её установить и как пользоваться.
+        </p>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">1</span>
+            <h2>Что делает Yunex</h2>
+          </div>
+
+          <div class="guide-card">
+            <p>
+              Yunex — это маленькая программа для Windows, которая работает в фоне
+              и следит за вашей музыкой в Яндекс Музыке.
+            </p>
+            <p>
+              Иногда треки в Яндекс Музыке исчезают, становятся недоступными или
+              заменяются на другую версию (например, чистую вместо нецензурной).
+              Yunex это замечает и подменяет трек на рабочую версию, чтобы вы
+              могли продолжить слушать без прерываний.
+            </p>
+          </div>
+
+          <div class="note">
+            <strong>Главное:</strong> Yunex не правит клиент Яндекс Музыки,
+            не лезет в его файлы и не требует сложной настройки.
+            Вы просто включаете программу и слушаете музыку как обычно.
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">2</span>
+            <h2>Как установить Yunex</h2>
+          </div>
+
+          <div class="guide-card">
+            <h3>Шаг 1. Скачайте установщик</h3>
+            <p>
+              Перейдите на <a href="https://github.com/mlotov/yunex/releases/latest" target="_blank" rel="noopener noreferrer">страницу релизов</a> и нажмите «Скачать установщик».
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Шаг 2. Запустите установку</h3>
+            <p>
+              Откройте скачанный файл и следуйте инструкциям установщика.
+              Если Windows покажет предупреждение о неизвестном издателе,
+              нажмите «Подробнее» → «Выполнить всё равно».
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Шаг 3. Включите программу</h3>
+            <p>
+              После установки Yunex запустится автоматически. Вы увидите его
+              в трее (область рядом с часами в правом нижнем углу экрана).
+              Programa готова к работе.
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">3</span>
+            <h2>Как пользоваться</h2>
+          </div>
+
+          <div class="guide-card">
+            <p>
+             Nothing сложного — после установки Yunex работает сам.
+              Просто открывайте Яндекс Музыку и включайте музыку как обычно.
+            </p>
+            <ul>
+              <li>Откройте Яндекс Музыку.</li>
+              <li>Нажмите Play на любом треке.</li>
+              <li>Если трек недоступен, Yunex сам подменит его на рабочую версию.</li>
+              <li>Вы продолжите слушать без прерываний.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">4</span>
+            <h2>Что делать, если трек пропадёт или заменится</h2>
+          </div>
+
+          <div class="guide-card">
+            <h3>Ситуация 1: Трек стал недоступен</h3>
+            <p>
+              Вы нажимаете Play, но трек не играет. Yunex видит проблему
+              и ищет другой источник того же трека. Если находит — подменяет
+              автоматически, и песня продолжает играть.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Ситуация 2: Трек заменился на другую версию</h3>
+            <p>
+              Например, в каталоге осталась только чистая версия (без мата),
+              а вы хотите слушать нецензурную. Yunex подменяет источник на
+              версию, которая доступна, чтобы не прерывать воспроизведение.
+            </p>
+          </div>
+
+          <div class="note">
+            <strong>Важно:</strong> Yunex работает только с тем, что уже
+              есть в вашем плейлисте или в Яндекс Музыке. Он не добавляет
+              новые треки и не скачивает музыку сам — только подменяет
+              источник у уже выбранного трека.
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">5</span>
+            <h2>Где найти программу после установки</h2>
+          </div>
+
+          <div class="guide-card">
+            <p>
+              Yunex не открывает отдельное окно с интерфейсом.
+              Программа работает в фоне и живет в области уведомлений Windows
+              (рядом с часами). Если нужно проверить, что она запущена,
+              кликните на стрелочку в трее — там будет иконка Yunex.
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">6</span>
+            <h2>Безопасность и приватность</h2>
+          </div>
+
+          <div class="guide-card">
+            <ul>
+              <li>Программа работает локально на вашем компьютере.</li>
+              <li>Никакой телеметрии — Yunex не собирает и не отправляет ваши данные никуда.</li>
+              <li>Исходный код открыт — любой может проверить, что делает программа.</li>
+              <li>Yunex не является официальным продуктом Яндекса.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">7</span>
+            <h2>Если что-то не работает</h2>
+          </div>
+
+          <div class="guide-card">
+            <ul>
+              <li>Убедитесь, что Yunex запущен (иконка в трее рядом с часами).</li>
+              <li>Перезапустите программу через трей.</li>
+              <li>Проверьте, что у вас установлена последняя версия на GitHub.</li>
+            </ul>
+            <p>
+              Если проблема осталась — напишите нам в
+              <a href="https://t.me/yunex_app" target="_blank" rel="noopener noreferrer">Telegram</a>
+              или создайте
+              <a href="https://github.com/mlotov/yunex/issues" target="_blank" rel="noopener noreferrer">заявку на GitHub</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-heading">
+            <span class="guide-number">8</span>
+            <h2>Для правообладателей</h2>
+          </div>
+
+          <div class="guide-card">
+            <p>
+              Если вы являетесь правообладателем и хотите, чтобы ваш трек был
+              удалён из базы Yunex, напишите нам:
+              <br><br>
+              <a
+                href="https://yunex-data.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://yunex-data.github.io/
+              </a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-main">
+          <div class="footer-about">
+            <a
+              class="footer-brand"
+              href="index.html"
+              aria-label="Yunex — на главную"
+            >
+              <span class="logo-mark" aria-hidden="true">
+                <img class="logo-icon" src="./assets/icons/icon-128.png" alt="" width="128" height="128">
+              </span>
+
+              <span class="footer-brand-copy">
+                <strong>Yunex</strong>
+                <small>Музыка остаётся на месте</small>
+              </span>
+            </a>
+
+            <p class="footer-description">
+              Независимый компаньон для Яндекс Музыки.
+              Локально, открыто и без телеметрии.
+            </p>
+          </div>
+
+          <nav class="footer-links" aria-label="Ссылки проекта">
+            <a
+              href="https://t.me/yunex_app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Telegram</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/mlotov/yunex"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/mlotov/yunex/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Релизы</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            Yunex © <span id="currentYear">2026</span>
+          </span>
+
+          <span class="footer-status">
+            <i aria-hidden="true"></i>
+            Сделано тихо
+          </span>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        Yunex — независимый проект, не связанный с Яндексом,
+        не спонсируемый и не поддерживаемый им.
+        «Яндекс Музыка» принадлежит соответствующему правообладателю.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
