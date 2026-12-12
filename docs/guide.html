@@ -45,143 +45,318 @@
 <script src="./assets/js/liquid-glass.js" defer></script>
 
 <style>
-  .guide-section {
-    margin-bottom: 64px;
+  .guide-hero {
+    padding: 140px 0 80px;
+    position: relative;
+    overflow: hidden;
   }
 
-  .guide-section:last-child {
-    margin-bottom: 32px;
+  .guide-hero::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    right: -15%;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: rgba(255, 210, 31, 0.08);
+    filter: blur(140px);
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .guide-heading {
-    display: flex;
+  .guide-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  .guide-hero .eyebrow {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: "JetBrains Mono", monospace;
   }
 
-  .guide-number {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: #141414;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 16px;
-    flex-shrink: 0;
+  .guide-hero .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow);
   }
 
-  .guide-card {
-    background: #0f0f0f;
-    border: 1px solid #1a1a1a;
-    border-radius: 16px;
-    padding: 28px;
+  .guide-hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
     margin-bottom: 20px;
   }
 
-  .guide-card h3 {
-    margin: 0 0 12px 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
+  .guide-hero h1 span {
+    background: linear-gradient(
+      100deg,
+      #fff6c4 0%,
+      var(--yellow) 45%,
+      #ffac00 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
 
-  .guide-card p {
-    margin: 0 0 16px 0;
-    color: #c9c9c9;
-    line-height: 1.6;
-    font-size: 15px;
+  .guide-hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 560px;
   }
 
-  .guide-card ul {
-    margin: 0 0 16px 0;
-    padding-left: 20px;
-    color: #c9c9c9;
-    line-height: 1.6;
+  .guide-section {
+    padding: 90px 0;
+    position: relative;
   }
 
-  .guide-card li {
-    margin-bottom: 8px;
-    font-size: 15px;
+  .guide-section:nth-child(even) {
+    background: rgba(255, 255, 255, 0.015);
   }
 
-  .guide-image {
-    width: 100%;
-    height: 220px;
-    border-radius: 12px;
-    background: #141414;
-    border: 1px solid #1a1a1a;
-    display: flex;
+  .guide-section-header {
+    max-width: 650px;
+    margin-bottom: 50px;
+  }
+
+  .guide-section-header .section-label {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    color: #666;
-    font-size: 14px;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: var(--yellow);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .guide-section-header .section-label::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .guide-section-header h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
     margin-bottom: 16px;
   }
 
-  .btn-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: #141414;
-    border: 1px solid #1a1a1a;
-    border-radius: 10px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 15px;
-    margin-bottom: 40px;
+  .guide-section-header p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 540px;
   }
 
-  .btn-back:hover {
-    background: #1a1a1a;
+  .guide-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    margin-bottom: 24px;
+    transition: border-color 0.3s, transform 0.3s var(--ease);
   }
 
-  .step-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px 0;
+  .guide-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
   }
 
-  .step-list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .guide-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      260px circle at 50% 0%,
+      rgba(255, 255, 255, 0.06),
+      transparent 62%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease);
+  }
+
+  .guide-card:hover::before {
+    opacity: 1;
+  }
+
+  .guide-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .guide-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     margin-bottom: 12px;
-    font-size: 15px;
-    color: #c9c9c9;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  .step-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: #1a1a1a;
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    display: flex;
+  .guide-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .guide-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .guide-card ul {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+
+  .guide-card ul li {
+    margin-bottom: 10px;
+  }
+
+  .guide-card ol {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    padding-left: 22px;
+    margin-bottom: 16px;
+  }
+
+  .guide-card ol li {
+    margin-bottom: 14px;
+  }
+
+  .guide-card a {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 210, 31, 0.35);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .guide-card a:hover {
+    text-decoration-color: var(--yellow);
+  }
+
+  .guide-note {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 24px 28px;
+    border-radius: var(--radius-l);
+    background: var(--surface-2);
+    border: 1px solid var(--yellow-border);
+    margin-bottom: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  .guide-note::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: -60px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 210, 31, 0.08);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .guide-note > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .guide-note strong {
+    color: var(--yellow);
+  }
+
+  .guide-note p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  .guide-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .guide-step {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+
+  .guide-step .step-badge {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--yellow);
+    color: #171100;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 18px;
   }
 
-  .note {
-    background: #141414;
-    border-left: 3px solid #ffd23c;
-    padding: 16px 20px;
-    border-radius: 0 10px 10px 0;
-    margin-bottom: 20px;
-    color: #c9c9c9;
-    font-size: 15px;
+  .guide-step h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
   }
 
-  .note strong {
-    color: #ffd23c;
+  .guide-step p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
   }
 
   .feature-grid {
@@ -197,39 +372,82 @@
   }
 
   .feature-item {
-    background: #0f0f0f;
-    border: 1px solid #1a1a1a;
-    border-radius: 12px;
-    padding: 20px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--surface);
   }
 
   .feature-item h4 {
-    margin: 0 0 10px 0;
     font-size: 16px;
     font-weight: 600;
-    color: #fff;
+    margin-bottom: 12px;
+    color: var(--text);
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
   .feature-item p {
-    margin: 0;
-    color: #c9c9c9;
-    line-height: 1.6;
+    color: var(--muted);
     font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
   }
 
-  .tag {
-    display: inline-block;
-    background: #1a1a1a;
-    border: 1px solid #2a2a2a;
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    color: #aaa;
-    margin-right: 6px;
-    margin-bottom: 6px;
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+    margin-bottom: 40px;
+  }
+
+  .btn-back:hover {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.075);
+    transform: translateY(-1px);
+  }
+
+  .btn-back svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .rights-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid var(--yellow-border);
+    border-radius: var(--radius-l);
+    background:
+      linear-gradient(135deg, rgba(255, 210, 31, 0.06), rgba(255, 210, 31, 0.02));
+    margin-bottom: 24px;
+  }
+
+  .rights-card a {
+    color: var(--yellow);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 210, 31, 0.35);
+    transition: all 0.2s;
+  }
+
+  .rights-card a:hover {
+    border-bottom-color: var(--yellow);
+    transform: translateX(4px);
   }
 </style>
 
@@ -278,259 +496,240 @@
   </header>
 
   <main id="top">
-    <section class="section">
+    <section class="guide-hero">
       <div class="container">
-        <a class="btn-back" href="index.html">← Назад на главную</a>
+        <a class="btn-back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Назад на главную
+        </a>
 
-        <h1 style="font-size: 40px; margin: 0 0 8px 0; font-weight: 700;">Гайд по Yunex</h1>
-        <p style="font-size: 17px; color: #c9c9c9; margin: 0 0 40px 0;">
-          Простыми словами: что делает программа, как её установить и как пользоваться.
-        </p>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">1</span>
-            <h2>Что такое Yunex</h2>
+        <div class="guide-hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Гайд по приложению
           </div>
 
-          <div class="guide-card">
+          <h1>
+            Как работает Yunex<br>
+            <span>простыми словами</span>
+          </h1>
+
+          <p>
+            Yunex помогает слушать оригинальные треки в Яндекс Музыке,
+            даже если они удалены или заменены на вырезанную версию.
+            Вот что нужно знать, чтобы начать пользоваться.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">О приложении</div>
+          <h2>Что такое Yunex</h2>
+          <p>
+            Yunex — это спутник для официального десктопного клиента Яндекс Музыки на Windows.
+            Программа живёт в системном трее рядом с часами и не меняет саму Яндекс Музыку.
+            Всё подключение идёт через стандартный механизм отладки клиента — файлы программы
+            не патчатся и остаются нетронутыми.
+          </p>
+        </div>
+
+        <div class="guide-card">
+          <h3>🎯 Главная цель</h3>
+          <p>
+            Вернуть возможность слушать оригинальные, незацензурированные версии треков,
+            которые Яндекс Музыка либо полностью удалила из каталога, либо заменила на
+            запиканную/вырезанную версию.
+          </p>
+        </div>
+
+        <div class="guide-note">
+          <strong>Важно:</strong> Yunex не добавляет новые треки в Яндекс Музыку и не скачивает
+          музыку на компьютер. Он только подменяет источник у уже выбранного трека, чтобы
+          играла восстановленная версия.
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">Возможности</div>
+          <h2>Что умеет Yunex</h2>
+          <p>
+            Программа работает прозрачно: вы просто нажимаете Play в обычном интерфейсе,
+            а Yunex в фоне подменяет трек на восстановленную версию, если такая есть.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h4>🎵 Антицензура (автоподмена)</h4>
             <p>
-              Yunex — это небольшая программа для Windows, которая работает рядом
-              с официальным приложением Яндекс Музыки. Она живет в системном трее
-              (рядом с часами в правом нижнем углу экрана) и не меняет саму
-              программу Яндекс Музыки.
+              Yunex перехватывает запросы к серверам Яндекс Музыки и, если трек есть во
+              внешней базе восстановленных записей, подставляет вместо цензурированной
+              версии оригинал. Работает даже к уже играющему треку.
             </p>
+          </div>
+
+          <div class="feature-item">
+            <h4>🔍 Поиск удалённых треков</h4>
             <p>
-              Yunex подключается к клиенту Яндекс Музыки через особенную связь,
-              чтобы аккуратно добавлять свои функции прямо в интерфейс.
-              Файлы клиента Яндекс Музыки при этом не трогаются.
+              В левом нижнем углу Яндекс Музыки появляется панель Yunex. В ней можно искать
+              треки по названию, артисту или ID и запускать их прямо в штатном плеере.
             </p>
           </div>
-        </div>
 
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">2</span>
-            <h2>Зачем нужен Yunex</h2>
-          </div>
-
-          <div class="guide-card">
+          <div class="feature-item">
+            <h4>⚡ Метки цензуры</h4>
             <p>
-              Главная цель программы — вернуть вам возможность слушать
-              оригинальные, не cut версии треков, которые Яндекс Музыка либо
-              полностью удалила из каталога, либо заменила на запиканную
-              (вырезанную) версию.
-            </p>
-            <p>
-              Простыми словами: если в Яндекс Музыке осталась только чистая
-              версия песни, а вы хотите послушать оригинал — Yunex поможет
-              подменить её автоматически.
+              Рядом с цензурированными треками в списках появляется жёлтая молния ⚡.
+              Так вы сразу видите, какой трек можно восстановить.
             </p>
           </div>
-        </div>
 
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">3</span>
-            <h2>Что умеет Yunex</h2>
-          </div>
-
-          <div class="feature-grid">
-            <div class="feature-item">
-              <h4>🎵 Антицензура (автоподмена треков)</h4>
-              <p>
-                Когда включена, Yunex перехватывает запросы к Яндекс Музыке на
-                получение аудиофайла. Если трек есть во внешней базе
-                восстановленных записей, вместо цензурированной версии
-                подставляется оригинальная. Пользователь просто нажимает Play в
-                обычном интерфейсе — и играет уже восстановленная версия.
-                Подмена работает даже для уже играющего трека.
-              </p>
-            </div>
-
-            <div class="feature-item">
-              <h4>🔍 Поиск удалённых треков</h4>
-              <p>
-                В левом нижнем углу Яндекс Музыки появляется компактная панель
-                Yunex. В ней можно искать треки по названию, артисту или ID.
-                Найденные треки запускаются прямо в обычном плеере Яндекс
-                Музыки (с очередью, медиа-клавишами, нижней панелью).
-                Панель поддерживает поиск по мере ввода, навигацию стрелками,
-                подсветку совпадений и подгрузку результатов по 50 штук.
-              </p>
-            </div>
-
-            <div class="feature-item">
-              <h4>⚡ Метки цензуры рядом с треками</h4>
-              <p>
-                В списках треков (главная, поиск, альбомы, плейлисты) рядом с
-                цензурированными треками появляется жёлтая молния ⚡.
-                Обычные треки остаются без метки. Метки работают даже при
-                прокрутке длинных списков и загрузке новых страниц.
-              </p>
-            </div>
-
-            <div class="feature-item">
-              <h4>📋 Плейлист «Yunex Uncensored»</h4>
-              <p>
-                При клике на метку ⚡ восстановленная версия трека
-                автоматически добавляется в приватный плейлист «Yunex
-                Uncensored». Плейлист создаётся один раз (с обложкой и
-                описанием) и потом просто пополняется. Дубликаты не добавляются.
-                В настройках видно, сколько треков уже добавлено.
-              </p>
-            </div>
-
-            <div class="feature-item">
-              <h4>📊 Окно статуса</h4>
-              <p>
-                Отдельное небольшое окно приложения, где видно:
-                подключён ли клиент Яндекс Музыки, версия программы, размер базы
-                треков, состояние плейлиста, а также переключатели автозапуска
-                и проверки обновлений.
-              </p>
-            </div>
-
-            <div class="feature-item">
-              <h4>🖼️ Как выглядит интерфейс</h4>
-              <p>
-                В Яндекс Музыке слева внизу появляется компактная панель Yunex
-                с иконкой эквалайзера. В развёрнутом виде она показывает:
-                переключатель «Антицензура» (ВКЛ/ВЫКЛ), строку поиска, список
-                найденных и восстановленных треков с меткой «ВОССТАНОВЛЕН»,
-                кнопку «Добавить все треки страницы в Uncensored» и счётчик
-                треков.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">4</span>
-            <h2>Как установить Yunex</h2>
-          </div>
-
-          <div class="guide-card">
-            <ol style="margin: 0; padding-left: 20px; color: #c9c9c9; line-height: 1.8;">
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Перейдите на
-                <a href="https://github.com/mlotov/yunex/releases/latest" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: underline;">страницу релизов</a> и скачайте установщик.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Запустите скачанный файл и следуйте инструкциям установщика.
-                Если Windows покажет предупреждение о неизвестном издателе,
-                нажмите «Подробнее» → «Выполнить всё равно».
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                После установки Yunex запустится автоматически и появится в
-                трее рядом с часами. Программа готова к работе.
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">5</span>
-            <h2>Как пользоваться</h2>
-          </div>
-
-          <div class="guide-card">
-            <ul style="margin: 0; padding-left: 20px; color: #c9c9c9; line-height: 1.8;">
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Откройте Яндекс Музыку как обычно.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Нажмите Play на любом треке. Если трек цензурирован или удалён,
-                Yunex сам подменит его на рабочую версию.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Используйте панель Yunex в左ом нижнем углу, чтобы искать
-                удалённые треки и добавлять их в плейлист «Yunex Uncensored».
-              </li>
-            </ul>
-
-            <div class="note">
-              <strong>Важно:</strong> Yunex не добавляет новые треки в Яндекс
-              Музыку и не скачивает музыку на компьютер. Он только подменяет
-              источник у уже выбранного трека, чтобы играла восстановленная
-              версия.
-            </div>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">6</span>
-            <h2>Важные особенности</h2>
-          </div>
-
-          <div class="guide-card">
-            <ul style="margin: 0; padding-left: 20px; color: #c9c9c9; line-height: 1.8;">
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Если вы закроете Яндекс Музыку крестиком, Yunex продолжит
-                работать в трее и подождёт, пока вы снова откроете клиент.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Если вы сами запустили Яндекс Музыку без нужной настройки,
-                Yunex аккуратно перезапустит её с нужными параметрами.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Есть встроенный следящий механизм, который сам восстанавливает
-                соединение, если оно пропало.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Программа весит всего около 4–5 МБ и не тормозит компьютер.
-              </li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Настройки сохраняются в папке с настройками Windows.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">7</span>
-            <h2>Приватность</h2>
-          </div>
-
-          <div class="guide-card">
-            <ul style="margin: 0; padding-left: 20px; color: #c9c9c9; line-height: 1.8;">
-              <li style="margin-bottom: 8px; font-size: 15px;">Нет телеметрии.</li>
-              <li style="margin-bottom: 8px; font-size: 15px;">Нет рекламы.</li>
-              <li style="margin-bottom: 8px; font-size: 15px;">Данные не отправляются разработчику.</li>
-              <li style="margin-bottom: 12px; font-size: 15px;">
-                Единственные внешние запросы — к GitHub (за базами треков и
-                проверкой обновлений). Проверка обновлений по умолчанию выключена.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="guide-section">
-          <div class="guide-heading">
-            <span class="guide-number">8</span>
-            <h2>Для правообладателей</h2>
-          </div>
-
-          <div class="guide-card">
+          <div class="feature-item">
+            <h4>📋 Плейлист «Yunex Uncensored»</h4>
             <p>
-              Если вы являетесь правообладателем и хотите, чтобы ваш трек был
-              удалён из базы Yunex, напишите нам:
-              <br><br>
-              <a
-                href="https://yunex-data.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                https://yunex-data.github.io/
-              </a>
+              Восстановленные треки автоматически добавляются в приватный плейлист
+              «Yunex Uncensored». Дубликаты не добавляются.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h4>📊 Окно статуса</h4>
+            <p>
+              Отдельное окно приложения, где видно подключение клиента, версию программы,
+              размер базы и состояние плейлиста.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h4>🖼️ Интерфейс панели</h4>
+            <p>
+              Панель Yunex в Яндекс Музыке показывает переключатель антицензуры,
+              строку поиска, список восстановленных треков и счётчик.
             </p>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">Установка</div>
+          <h2>Как установить Yunex</h2>
+          <p>
+            Всё происходит за пару кликов. Никакой сложной настройки не требуется.
+          </p>
+        </div>
+
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="step-badge">1</span>
+            <h3>Скачайте установщик</h3>
+            <p>
+              Перейдите на
+              <a href="https://github.com/mlotov/yunex/releases/latest" target="_blank" rel="noopener noreferrer">страницу релизов</a> и скачайте установщик для Windows.
+            </p>
+          </div>
+
+          <div class="guide-step">
+            <span class="step-badge">2</span>
+            <h3>Запустите установку</h3>
+            <p>
+              Откройте файл и следуйте инструкциям. Если Windows предупредит о
+              неизвестном издателе, нажмите «Подробнее» → «Выполнить всё равно».
+            </p>
+          </div>
+
+          <div class="guide-step">
+            <span class="step-badge">3</span>
+            <h3>Включите программу</h3>
+            <p>
+              Yunex запустится автоматически и появится в трее рядом с часами.
+              Программа готова к работе.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">Пользование</div>
+          <h2>Как пользоваться</h2>
+          <p>
+            После установки Yunex работает сам. Просто откройте Яндекс Музыку и
+            включайте музыку как обычно.
+          </p>
+        </div>
+
+        <div class="guide-card">
+          <ul>
+            <li>Откройте Яндекс Музыку.</li>
+            <li>Нажмите Play на любом треке.</li>
+            <li>Если трек удалён или цензурирован — Yunex подменит его автоматически.</li>
+            <li>Используйте панель Yunex в левом нижнем углу для поиска и плейлиста.</li>
+          </ul>
+        </div>
+
+        <div class="guide-note">
+          <strong>Особенности:</strong> закрытие Яндекс Музыки крестиком не убивает Yunex —
+          программа продолжает жить в трее. Если вы запустили клиент сами, Yunex аккуратно
+          перезапустит его с нужными настройками. Настройки хранятся в %APPDATA%\yunex\
+          settings.json.
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">Приватность</div>
+          <h2>Безопасность и приватность</h2>
+          <p>
+            Программа уважает вашу конфиденциальность и не собирает лишних данных.
+          </p>
+        </div>
+
+        <div class="guide-card">
+          <ul>
+            <li>Нет телеметрии.</li>
+            <li>Нет рекламы.</li>
+            <li>Данные не отправляются разработчику.</li>
+            <li>Единственные внешние запросы — к GitHub (базы треков и обновления). Проверка обновлений по умолчанию выключена.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-section-header">
+          <div class="section-label">Правообладателям</div>
+          <h2>Для правообладателей</h2>
+          <p>
+            Если вы являетесь правообладателем и хотите удалить свой трек из базы Yunex,
+            напишите нам по ссылке ниже.
+          </p>
+        </div>
+
+        <div class="rights-card">
+          <p style="margin-bottom: 16px; color: var(--muted); font-size: 15px; line-height: 1.7;">
+            Если вы правообладатель и хотите, чтобы ваш трек был удалён из базы Yunex —
+            напишите сюда:
+          </p>
+          <a href="https://yunex-data.github.io/" target="_blank" rel="noopener noreferrer">
+            https://yunex-data.github.io/ ↗
+          </a>
+        </div>
       </div>
     </section>
   </main>
